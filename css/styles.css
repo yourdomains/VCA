@@ -1,0 +1,407 @@
+:root {
+  --vca-royal: #0b3b8c;
+  --vca-royal-dark: #07265c;
+  --vca-royal-light: #1752b5;
+  --vca-sky: #2ea3f2;
+  --vca-sky-soft: #eaf5ff;
+  --vca-gold: #d4a017;
+  --vca-white: #ffffff;
+  --vca-ink: #10203a;
+  --vca-muted: #5b6b84;
+  --vca-border: #dce6f5;
+  --vca-shadow: 0 14px 36px rgba(11, 59, 140, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--vca-ink);
+  background-color: var(--vca-white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Top Contact Bar */
+.vca-topbar {
+  background: var(--vca-royal-dark);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+}
+
+.vca-topbar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.vca-topbar a:hover {
+  color: var(--vca-sky);
+}
+
+/* Navbar */
+.vca-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vca-border);
+  transition: box-shadow 0.25s ease;
+}
+
+.vca-navbar.scrolled {
+  box-shadow: 0 10px 28px rgba(11, 59, 140, 0.09);
+}
+
+.vca-brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.vca-nav-link {
+  font-weight: 600;
+  color: var(--vca-ink) !important;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vca-nav-link:hover,
+.vca-nav-link.active {
+  color: var(--vca-royal) !important;
+  background-color: var(--vca-sky-soft);
+}
+
+/* Buttons */
+.btn-royal {
+  background: linear-gradient(135deg, var(--vca-royal), var(--vca-royal-light));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.72rem 1.4rem;
+  box-shadow: 0 8px 20px rgba(11, 59, 140, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-royal:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(11, 59, 140, 0.3);
+}
+
+.btn-sky {
+  background: linear-gradient(135deg, #1b8fe0, var(--vca-sky));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.72rem 1.4rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-sky:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(46, 163, 242, 0.35);
+}
+
+.btn-outline-royal {
+  border: 2px solid var(--vca-royal);
+  color: var(--vca-royal);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.65rem 1.35rem;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-royal:hover {
+  background: var(--vca-royal);
+  color: #fff;
+}
+
+/* Hero Section */
+.vca-hero {
+  position: relative;
+  background: linear-gradient(135deg, #07265c 0%, #0b3b8c 55%, #1660c4 100%);
+  color: #fff;
+  padding: 4.5rem 0 5rem;
+  overflow: hidden;
+}
+
+.vca-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 20%, rgba(46, 163, 242, 0.28), transparent 45%),
+              radial-gradient(circle at 12% 85%, rgba(212, 160, 23, 0.16), transparent 40%);
+  pointer-events: none;
+}
+
+.vca-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.vca-hero-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 48px rgba(4, 18, 46, 0.38);
+}
+
+.vca-hero-card img {
+  width: 100%;
+  height: 410px;
+  object-fit: cover;
+  display: block;
+}
+
+.vca-hero-float-card {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--vca-ink);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Section Helpers */
+.vca-section {
+  padding: 5rem 0;
+}
+
+.vca-section-tinted {
+  background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+}
+
+.vca-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vca-sky);
+  background: var(--vca-sky-soft);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.vca-section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--vca-royal-dark);
+}
+
+/* Cards */
+.vca-card {
+  background: #fff;
+  border: 1px solid var(--vca-border);
+  border-radius: 18px;
+  padding: 1.6rem;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.vca-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--vca-shadow);
+  border-color: rgba(46, 163, 242, 0.55);
+}
+
+.vca-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--vca-sky-soft), #dbeeff);
+  color: var(--vca-royal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: 1rem;
+}
+
+/* Teachers & Leadership Cards */
+.vca-staff-card {
+  background: #fff;
+  border: 1px solid var(--vca-border);
+  border-radius: 18px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vca-staff-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--vca-shadow);
+}
+
+.vca-staff-photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.vca-placeholder-avatar {
+  height: 250px;
+  background: linear-gradient(135deg, #eaf5ff 0%, #d4e8ff 100%);
+  color: var(--vca-royal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.vca-editable-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8a5a00;
+  background: #fff4d6;
+  border: 1px solid #f7dc88;
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+}
+
+/* Gallery */
+.vca-gallery-item {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--vca-border);
+  background: #fff;
+}
+
+.vca-gallery-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.vca-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.vca-gallery-caption {
+  padding: 0.75rem 1rem;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vca-royal-dark);
+}
+
+.vca-filter-btn.active {
+  background: var(--vca-royal);
+  color: #fff;
+  border-color: var(--vca-royal);
+}
+
+/* Admission Form Box */
+.vca-admission-box {
+  background: linear-gradient(135deg, #07265c 0%, #0b3b8c 100%);
+  border-radius: 24px;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(7, 38, 92, 0.22);
+}
+
+.vca-form-card {
+  background: #fff;
+  color: var(--vca-ink);
+  border-radius: 18px;
+  padding: 2rem;
+}
+
+/* Floating WhatsApp Button */
+.vca-whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #25d366;
+  color: #fff !important;
+  text-decoration: none;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vca-whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.52);
+}
+
+/* Scroll Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.vca-footer {
+  background: var(--vca-royal-dark);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.vca-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.vca-footer a:hover {
+  color: var(--vca-sky);
+}
+
+@media (max-width: 767.98px) {
+  .vca-hero {
+    padding: 3rem 0 3.5rem;
+  }
+  .vca-hero-card img {
+    height: 290px;
+  }
+  .vca-whatsapp-float span {
+    display: none;
+  }
+  .vca-whatsapp-float {
+    padding: 0.9rem 1rem;
+  }
+}
